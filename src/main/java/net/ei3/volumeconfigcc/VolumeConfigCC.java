@@ -1,6 +1,6 @@
 package net.ei3.volumeconfigcc;
 
-import org.slf4j.Logger;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;import net.neoforged.neoforge.client.gui.IConfigScreenFactory;import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
@@ -40,17 +40,11 @@ public class VolumeConfigCC {
 
         modEventBus.addListener(this::commonSetup);
 
-        NeoForge.EVENT_BUS.register(this);
-
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-    }
 }
