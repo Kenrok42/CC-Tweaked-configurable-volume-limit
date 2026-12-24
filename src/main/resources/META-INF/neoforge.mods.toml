@@ -9,6 +9,7 @@ license="${mod_license}"
 
 modId="${mod_id}"
 
+iconFile="icon.png"
 
 version="${mod_version}"
 
